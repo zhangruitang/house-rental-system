@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.houserentalsystem.controller.HouseDetailController">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label fx:id="titleLabel" styleClass="page-title" text="房源详情"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#onBack" text="返回"/>
+    </HBox>
+
+    <GridPane hgap="12" vgap="8" styleClass="detail-grid">
+        <Label styleClass="detail-label" text="房产编号" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="unitNoValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label styleClass="detail-label" text="房产性质" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <Label fx:id="kindValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+        <Label styleClass="detail-label" text="完整位置" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="locationValue" styleClass="detail-value" wrapText="true"
+               GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="3"/>
+
+        <Label styleClass="detail-label" text="户型" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="layoutValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label styleClass="detail-label" text="面积" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <Label fx:id="areaValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+        <Label styleClass="detail-label" text="挂牌月租" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <Label fx:id="rentValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label styleClass="detail-label" text="出租情况" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <Label fx:id="statusValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+        <Label styleClass="detail-label" text="所属房东" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <Label fx:id="ownerValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        <Label styleClass="detail-label" text="受托中介" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+        <Label fx:id="agentValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+
+        <Label styleClass="detail-label" text="租赁公司" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <Label fx:id="companyValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="5" GridPane.columnSpan="3"/>
+    </GridPane>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Button fx:id="applyButton" onAction="#onApply" styleClass="primary-button" text="提交租赁申请"/>
+        <Button fx:id="applicationsButton" onAction="#onApplications" text="查看该房申请"/>
+        <Button fx:id="editButton" onAction="#onEdit" text="编辑房产"/>
+        <Button fx:id="deleteButton" onAction="#onDelete" text="删除房产"/>
+    </HBox>
+
+    <Label styleClass="section-title" text="申请及租赁记录"/>
+    <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="historyAppIdCol" prefWidth="90" text="申请号"/>
+            <TableColumn fx:id="historyTenantCol" prefWidth="120" text="租客"/>
+            <TableColumn fx:id="historyPhoneCol" prefWidth="130" text="租客电话"/>
+            <TableColumn fx:id="historyPeriodCol" prefWidth="200" text="租期"/>
+            <TableColumn fx:id="historyRentCol" prefWidth="150" text="成交/申请月租"/>
+            <TableColumn fx:id="historyProgressCol" prefWidth="150" text="当前进度"/>
+        </columns>
+    </TableView>
+</VBox>

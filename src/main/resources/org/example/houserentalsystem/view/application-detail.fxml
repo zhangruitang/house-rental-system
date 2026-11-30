@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.houserentalsystem.controller.ApplicationDetailController">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label fx:id="titleLabel" styleClass="page-title" text="申请详情"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#onBack" text="返回"/>
+    </HBox>
+
+    <GridPane hgap="12" vgap="8" styleClass="detail-grid">
+        <Label styleClass="detail-label" text="申请号" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="appIdValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label styleClass="detail-label" text="当前进度" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <Label fx:id="progressValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+        <Label styleClass="detail-label" text="房源" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="propertyValue" styleClass="detail-value" wrapText="true"
+               GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="3"/>
+
+        <Label styleClass="detail-label" text="租客" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="tenantValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label styleClass="detail-label" text="租客电话" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <Label fx:id="tenantPhoneValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+        <Label styleClass="detail-label" text="起租日" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <Label fx:id="startValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label styleClass="detail-label" text="退租日" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <Label fx:id="endValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+        <Label styleClass="detail-label" text="申请月租" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <Label fx:id="quoteValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        <Label styleClass="detail-label" text="申请时间" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+        <Label fx:id="appliedValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+
+        <Label styleClass="detail-label" text="审核结果" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <Label fx:id="reviewValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+        <Label styleClass="detail-label" text="审核时间" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
+        <Label fx:id="reviewAtValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="5"/>
+
+        <Label styleClass="detail-label" text="成交月租" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+        <Label fx:id="dealValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+        <Label styleClass="detail-label" text="登记时间" GridPane.columnIndex="2" GridPane.rowIndex="6"/>
+        <Label fx:id="recordedAtValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="6"/>
+
+        <Label styleClass="detail-label" text="经办中介" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+        <Label fx:id="agentValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+        <Label styleClass="detail-label" text="房东" GridPane.columnIndex="2" GridPane.rowIndex="7"/>
+        <Label fx:id="ownerValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="7"/>
+    </GridPane>
+
+    <HBox fx:id="reviewActions" alignment="CENTER_LEFT" spacing="10">
+        <Label text="房东审核："/>
+        <Button onAction="#onApprove" styleClass="primary-button" text="同意申请"/>
+        <Button onAction="#onReject" text="拒绝申请"/>
+    </HBox>
+
+    <HBox fx:id="dealActions" alignment="CENTER_LEFT" spacing="10">
+        <Label text="成交登记："/>
+        <Label text="成交月租（元）"/>
+        <TextField fx:id="dealRentField" prefWidth="140"/>
+        <Button onAction="#onDeal" styleClass="primary-button" text="确认登记成交"/>
+    </HBox>
+
+    <Label styleClass="section-title" text="房源资料"/>
+    <GridPane hgap="12" vgap="8" styleClass="detail-grid">
+        <Label styleClass="detail-label" text="位置" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="locationValue" styleClass="detail-value" wrapText="true"
+               GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.columnSpan="3"/>
+        <Label styleClass="detail-label" text="户型" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="layoutValue" styleClass="detail-value" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label styleClass="detail-label" text="面积" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <Label fx:id="areaValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+    </GridPane>
+</VBox>

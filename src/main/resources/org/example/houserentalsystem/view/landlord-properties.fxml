@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.houserentalsystem.controller.LandlordPropertyController">
+    <Label styleClass="page-title" text="我的房产"/>
+    <GridPane hgap="10" vgap="8" styleClass="filter-pane">
+        <Label text="关键词" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="keywordField" promptText="房产编号或位置" prefWidth="220"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="房产性质" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="kindBox" prefWidth="160" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <HBox alignment="CENTER_RIGHT" spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="1"
+              GridPane.columnSpan="4">
+            <Button onAction="#onSearch" styleClass="primary-button" text="查询"/>
+            <Button onAction="#onReset" text="重置"/>
+        </HBox>
+    </GridPane>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="unitNoCol" prefWidth="110" text="房产编号"/>
+            <TableColumn fx:id="locationCol" prefWidth="300" text="位置"/>
+            <TableColumn fx:id="kindCol" prefWidth="90" text="性质"/>
+            <TableColumn fx:id="layoutCol" prefWidth="100" text="户型"/>
+            <TableColumn fx:id="areaCol" prefWidth="90" text="面积"/>
+            <TableColumn fx:id="rentCol" prefWidth="110" text="挂牌月租"/>
+            <TableColumn fx:id="agentCol" prefWidth="110" text="受托中介"/>
+            <TableColumn fx:id="statusCol" prefWidth="90" text="出租情况"/>
+            <TableColumn fx:id="pendingCol" prefWidth="100" text="待审核数"/>
+        </columns>
+    </TableView>
+
+    <HBox styleClass="pager-row">
+        <Label fx:id="pageLabel"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="detailButton" onAction="#onDetail" text="查看详情"/>
+        <Button fx:id="applicationsButton" onAction="#onApplications" text="查看申请"/>
+        <Button onAction="#onPrev" text="上一页"/>
+        <Button onAction="#onNext" text="下一页"/>
+    </HBox>
+</VBox>

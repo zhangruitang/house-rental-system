@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.houserentalsystem.controller.PropertyEditorController">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label fx:id="titleLabel" styleClass="page-title" text="录入房源"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#onCancel" text="取消"/>
+        <Button onAction="#onSave" styleClass="primary-button" text="保存房源"/>
+    </HBox>
+
+    <GridPane hgap="12" vgap="10" styleClass="filter-pane">
+        <Label text="房产编号" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="unitNoField" promptText="9 位数字" prefWidth="220"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="房产性质" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="kindBox" prefWidth="180" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+        <Label text="户型" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="layoutField" promptText="如：两室一厅" prefWidth="220"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="面积（㎡）" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="areaField" promptText="大于 0" prefWidth="180"
+                   GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <Label text="挂牌月租（元）" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="rentField" promptText="大于 0" prefWidth="220"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="完整位置" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <TextField fx:id="locationField" promptText="如：南开区白堤路 30 号 2 单元 301 室" prefWidth="300"
+                   GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+        <Label text="房东身份证号" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <TextField fx:id="ownerIdNoField" promptText="18 位身份证号" prefWidth="220"/>
+            <Button onAction="#onFindOwner" text="查询房东"/>
+        </HBox>
+        <Label text="关联结果" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <Label fx:id="ownerValue" styleClass="detail-value" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+        <Label text="受托中介" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <ComboBox fx:id="agentBox" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        <Label text="经办信息" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+        <Label fx:id="agentValue" styleClass="detail-value" wrapText="true"
+               GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <Label styleClass="hint-label" wrapText="true"
+           text="说明：中介录入时自动取当前登录中介；管理员录入时可选择受托中介。房东必须按身份证号查询并关联。"/>
+</VBox>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.houserentalsystem.controller.TenantRentalController">
+    <Label styleClass="page-title" text="我的租房"/>
+    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="filter-pane">
+        <Label text="房源关键词"/>
+        <TextField fx:id="keywordField" promptText="房产编号或位置" prefWidth="200"/>
+        <Label text="申请时间"/>
+        <DatePicker fx:id="startPicker" prefWidth="130"/>
+        <Label text="至"/>
+        <DatePicker fx:id="endPicker" prefWidth="130"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#onSearch" styleClass="primary-button" text="查询"/>
+        <Button onAction="#onReset" text="重置"/>
+        <Button onAction="#onRefresh" text="刷新"/>
+    </HBox>
+
+    <TabPane fx:id="tabs" VBox.vgrow="ALWAYS">
+        <Tab fx:id="activeTab" text="申请中">
+            <TableView fx:id="activeTable">
+                <columns>
+                    <TableColumn fx:id="activeAppIdCol" prefWidth="90" text="申请号"/>
+                    <TableColumn fx:id="activePropertyCol" prefWidth="300" text="房源"/>
+                    <TableColumn fx:id="activePeriodCol" prefWidth="190" text="期望租期"/>
+                    <TableColumn fx:id="activeQuoteCol" prefWidth="120" text="申请月租"/>
+                    <TableColumn fx:id="activeAppliedCol" prefWidth="150" text="申请时间"/>
+                    <TableColumn fx:id="activeStageCol" prefWidth="150" text="当前阶段"/>
+                </columns>
+            </TableView>
+        </Tab>
+        <Tab fx:id="leasedTab" text="已成交">
+            <TableView fx:id="leasedTable">
+                <columns>
+                    <TableColumn fx:id="leasedAppIdCol" prefWidth="90" text="申请号"/>
+                    <TableColumn fx:id="leasedPropertyCol" prefWidth="300" text="房源"/>
+                    <TableColumn fx:id="leasedPeriodCol" prefWidth="190" text="租期"/>
+                    <TableColumn fx:id="leasedDealCol" prefWidth="120" text="成交月租"/>
+                    <TableColumn fx:id="leasedRecordedCol" prefWidth="150" text="登记时间"/>
+                    <TableColumn fx:id="leasedStageCol" prefWidth="130" text="租期阶段"/>
+                </columns>
+            </TableView>
+        </Tab>
+        <Tab fx:id="rejectedTab" text="已拒绝">
+            <TableView fx:id="rejectedTable">
+                <columns>
+                    <TableColumn fx:id="rejectedAppIdCol" prefWidth="90" text="申请号"/>
+                    <TableColumn fx:id="rejectedPropertyCol" prefWidth="300" text="房源"/>
+                    <TableColumn fx:id="rejectedPeriodCol" prefWidth="190" text="期望租期"/>
+                    <TableColumn fx:id="rejectedAppliedCol" prefWidth="150" text="申请时间"/>
+                    <TableColumn fx:id="rejectedReviewCol" prefWidth="150" text="审核时间"/>
+                    <TableColumn fx:id="rejectedResultCol" prefWidth="120" text="审核结果"/>
+                </columns>
+            </TableView>
+        </Tab>
+    </TabPane>
+
+    <HBox styleClass="pager-row">
+        <Button fx:id="detailButton" onAction="#onDetail" text="查看详情"/>
+    </HBox>
+</VBox>

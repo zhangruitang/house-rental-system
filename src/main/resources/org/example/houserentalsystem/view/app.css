@@ -1,0 +1,320 @@
+/* 房屋租赁管理系统 · 黑白界面。
+   样式按 SceneBuilder 徒手搭建的默认控件外观整理：方角、黑边、白底，不使用任何彩色。 */
+
+.root {
+    -fx-font-family: "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+}
+
+.label {
+    -fx-text-fill: #000000;
+}
+
+.page {
+    -fx-padding: 14 18 14 18;
+    -fx-spacing: 10;
+}
+
+.page-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.hint-label {
+    -fx-text-fill: #333333;
+}
+
+.message-label {
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+}
+
+/* ---------- 顶部 ---------- */
+
+.app-header {
+    -fx-padding: 10 16 10 16;
+    -fx-border-color: #000000;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-color: #ffffff;
+}
+
+.app-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.header-user {
+    -fx-font-size: 13px;
+}
+
+.menu-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+    -fx-border-width: 0 0 1 0;
+}
+
+.menu-bar .label {
+    -fx-text-fill: #000000;
+}
+
+.context-menu {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+}
+
+.menu-item:focused {
+    -fx-background-color: #e6e6e6;
+}
+
+/* ---------- 页签 ---------- */
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #ffffff;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+    -fx-border-width: 1 1 0 1;
+    -fx-padding: 6 18 6 18;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #ffffff;
+    -fx-border-width: 1 1 0 1;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #000000;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-font-weight: bold;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+}
+
+/* ---------- 按钮 ---------- */
+
+.button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 5 16 5 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #e6e6e6;
+}
+
+.button:pressed {
+    -fx-background-color: #cccccc;
+}
+
+.button:disabled {
+    -fx-opacity: 0.4;
+}
+
+.primary-button {
+    -fx-background-color: #000000;
+    -fx-text-fill: #ffffff;
+}
+
+.primary-button:hover {
+    -fx-background-color: #333333;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #555555;
+}
+
+.secondary-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+}
+
+/* ---------- 输入控件 ---------- */
+
+.text-field,
+.password-field,
+.text-area,
+.combo-box,
+.date-picker,
+.spinner {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #000000;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 4 6 4 6;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-width: 2;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #000000;
+    -fx-background-color: #ffffff;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+}
+
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: #e6e6e6;
+}
+
+.date-picker > .text-field {
+    -fx-border-width: 0;
+}
+
+/* ---------- 表格 ---------- */
+
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-table-cell-border-color: #bfbfbf;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #ffffff;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+    -fx-border-width: 0 1 1 0;
+    -fx-size: 30px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #d9d9d9 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-cell-size: 30px;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #fafafa;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #e6e6e6;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #000000;
+    -fx-alignment: center-left;
+    -fx-padding: 4 8 4 8;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #333333;
+}
+
+/* ---------- 筛选与工具栏 ---------- */
+
+.filter-pane {
+    -fx-padding: 10 12 10 12;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-background-color: #ffffff;
+}
+
+.toolbar-row {
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+
+.pager-row {
+    -fx-spacing: 8;
+    -fx-alignment: center-right;
+}
+
+/* ---------- 登录/注册 ---------- */
+
+.login-root {
+    -fx-background-color: #ffffff;
+}
+
+.login-card {
+    -fx-padding: 30 34 26 34;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-background-color: #ffffff;
+    -fx-max-width: 460;
+}
+
+.login-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.login-subtitle {
+    -fx-text-fill: #333333;
+}
+
+/* ---------- 底部状态栏 ---------- */
+
+.status-bar {
+    -fx-padding: 5 14 5 14;
+    -fx-border-color: #000000;
+    -fx-border-width: 1 0 0 0;
+    -fx-background-color: #ffffff;
+}
+
+/* ---------- 详情页 ---------- */
+
+.detail-grid {
+    -fx-hgap: 10;
+    -fx-vgap: 8;
+    -fx-padding: 10 12 10 12;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+}
+
+.detail-label {
+    -fx-text-fill: #333333;
+}
+
+.detail-value {
+    -fx-text-fill: #000000;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
