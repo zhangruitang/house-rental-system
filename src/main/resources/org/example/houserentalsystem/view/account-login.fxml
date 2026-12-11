@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<StackPane fx:id="pageRoot" fx:controller="org.example.houserentalsystem.page.LoginController" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefWidth="1040" prefHeight="700" alignment="CENTER">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <BorderPane fx:id="authPanel" prefWidth="528" maxWidth="528" maxHeight="-Infinity"><top><Separator/></top><bottom><Separator/></bottom><left><Separator orientation="VERTICAL"/></left><right><Separator orientation="VERTICAL"/></right><center>
+    <VBox fx:id="authContent" spacing="20" alignment="CENTER" prefWidth="480" maxWidth="480" maxHeight="-Infinity"><padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+        <Label style="-fx-font-weight: bold;" fx:id="heading" text="账号登录" alignment="CENTER" textAlignment="CENTER" wrapText="true" maxWidth="Infinity"/>
+        <GridPane fx:id="formGrid" hgap="12" vgap="8">
+            <columnConstraints><ColumnConstraints minWidth="100" prefWidth="100" maxWidth="100"/><ColumnConstraints minWidth="0" hgrow="ALWAYS"/></columnConstraints>
+            <Label text="登录角色" minWidth="0" wrapText="true" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="roleCombo" accessibleText="登录角色" editable="false" visibleRowCount="4" minWidth="0" maxWidth="Infinity" prefHeight="36" minHeight="36" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="登录名" minWidth="0" wrapText="true" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="loginNameField" promptText="请输入登录名" minWidth="0" maxWidth="Infinity" prefHeight="36" minHeight="36" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="密码" minWidth="0" wrapText="true" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <PasswordField fx:id="passwordField" promptText="请输入密码" minWidth="0" maxWidth="Infinity" prefHeight="36" minHeight="36" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        </GridPane><Label fx:id="messageLabel" text="" minWidth="0" maxWidth="Infinity" wrapText="true" visible="false" managed="false"/><GridPane hgap="12">
+            <columnConstraints><ColumnConstraints percentWidth="33.33333333" minWidth="0"/><ColumnConstraints percentWidth="33.33333333" minWidth="0"/><ColumnConstraints percentWidth="33.33333333" minWidth="0"/></columnConstraints>
+            <Button fx:id="backButton" cancelButton="true" onAction="#handleBack" text="返回" minWidth="0" maxWidth="Infinity" prefHeight="36" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <Button fx:id="resetButton" onAction="#handleReset" text="重置" minWidth="0" maxWidth="Infinity" prefHeight="36" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Button style="-fx-font-weight: bold;" fx:id="loginButton" defaultButton="true" onAction="#handleLogin" text="登录" minWidth="0" maxWidth="Infinity" prefHeight="36" GridPane.columnIndex="2" GridPane.rowIndex="0"/></GridPane></VBox>
+</center></BorderPane>
+</StackPane>

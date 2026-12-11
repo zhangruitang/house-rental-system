@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<BorderPane fx:id="pageRoot" fx:controller="org.example.houserentalsystem.page.ChoiceDialogController" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefWidth="880" prefHeight="640">
+    <padding><Insets top="8" right="12" bottom="8" left="12"/></padding><top><VBox spacing="8">
+            <Label style="-fx-font-weight: bold;" fx:id="heading" text="选择资料" minWidth="0" wrapText="true" maxWidth="Infinity"/><Separator/></VBox></top><center>
+        <VBox spacing="8" minWidth="0">
+            <GridPane fx:id="filterGrid" style="-fx-font-size: 14px; -fx-background-color: -fx-box-border, derive(-fx-base, -8%); -fx-background-insets: 0, 1;">
+                <padding><Insets top="8" right="8" bottom="8" left="8"/></padding><HBox spacing="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="keywordField" onAction="#handleSearch" promptText="输入编号、名称查询" prefWidth="260" minWidth="40" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button style="-fx-font-weight: bold;" fx:id="searchButton" onAction="#handleSearch" text="查询" prefWidth="74" minWidth="74" prefHeight="32"/>
+                    <Button fx:id="clearButton" onAction="#handleClear" text="不限 / 清除" prefWidth="100" minWidth="100" prefHeight="32"/></HBox></GridPane>
+            <TableView fx:id="choiceTable" fixedCellSize="32" prefHeight="234" minHeight="234" maxHeight="234"><placeholder>
+                    <Label text="暂无符合条件的记录"/></placeholder><columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                <columns><TableColumn fx:id="choiceColumn0" text="编号" prefWidth="130" minWidth="35" resizable="false" reorderable="false" sortable="false" style="-fx-alignment: CENTER-LEFT;"/>
+                    <TableColumn fx:id="choiceColumn1" text="名称" prefWidth="180" minWidth="35" resizable="false" reorderable="false" sortable="false" style="-fx-alignment: CENTER-LEFT;"/>
+                    <TableColumn fx:id="choiceColumn2" text="关联资料" prefWidth="300" minWidth="35" resizable="false" reorderable="false" sortable="false" style="-fx-alignment: CENTER-LEFT;"/></columns></TableView>
+        </VBox></center><bottom><VBox spacing="8"><Label fx:id="messageLabel" text="" minWidth="0" wrapText="true" maxWidth="Infinity"/>
+            <HBox spacing="8" alignment="CENTER_LEFT"><HBox spacing="8" alignment="CENTER_LEFT"><Button fx:id="previousPageButton" onAction="#handlePreviousPage" text="上一页"/>
+                    <Label fx:id="pageInfoLabel" text="" minWidth="0" wrapText="true" maxWidth="Infinity"/><Button fx:id="nextPageButton" onAction="#handleNextPage" text="下一页"/>
+                    <TextField fx:id="pageNumberField" onAction="#handleJump" promptText="页码" prefWidth="72" minWidth="68"/><Button fx:id="jumpButton" onAction="#handleJump" text="跳转"/></HBox><Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="chooseButton" defaultButton="true" onAction="#handleChoose" text="选择"/><Button fx:id="cancelButton" cancelButton="true" onAction="#handleCancel" text="取消"/></HBox></VBox></bottom></BorderPane>

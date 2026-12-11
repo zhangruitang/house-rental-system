@@ -1,0 +1,3 @@
+db.url=jdbc:sqlserver://127.0.0.1:1433;databaseName=HouseRentalDB;encrypt=false;trustServerCertificate=true
+db.user=rental_app
+db.password=

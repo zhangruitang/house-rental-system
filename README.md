@@ -1,191 +1,85 @@
-# HouseRentalSystem · 房屋租赁管理系统
+# 房屋租赁系统
 
-基于 **Java 25 与 JavaFX 21** 的房屋租赁桌面应用，面向租客、房东、中介和管理员，演示从查找房源、提交申请、房东审核到中介登记成交的业务流程。
+数据库课程设计，使用 JavaFX 21、JDK 25 和 SQL Server 2019。程序启动时连接 HouseRentalDB，业务数据、房屋照片和人员头像均保存在数据库中。
 
-本项目是《数据库综合应用课程设计》中“房屋租赁系统”课题的个人实现，作者为张瑞堂。目前默认运行 **JavaFX WebView 桌面演示版**，同时保留 **原生 FXML 版**，便于对照界面实现与业务分层。
+## 提交目录
 
-> **当前状态：可本地运行的课程演示项目。** 默认模式将演示记录和图片保存在本地文件；原生模式使用内存数据。SQL Server / JDBC 尚未接入，运行演示无需安装数据库。
+- `src/main/java/`：启动、页面 Controller（控件、事件、页面 SQL）、数据模型、JDBC 连接和工具类。
+- `src/main/resources/`：每个视觉页面对应的完整 FXML（含公共顶栏、侧栏、业务区域）及内联样式，可用 Scene Builder 打开 FXML。
+- `sql/`：完整建库、约束、索引、视图、存储过程、触发器、权限、备份及模拟数据脚本。
+- `sql/optional/permission_demo.sql`：可选的数据库角色权限演示。
+- `db.properties.example`：数据库连接配置模板；复制为本机 `db.properties` 后填写密码，该本机文件不会提交到 Git。
+- `pom.xml`、`.mvn/`、`mvnw`、`mvnw.cmd`：Maven 构建配置和 Wrapper。
+- `start.cmd`：Windows 双击启动入口。
 
-## 界面预览
+## 代码结构
 
-首页与角色入口：
+一个完整的视觉页面 = 一个完整 FXML（顶栏、侧栏、筛选、表格/详情、按钮、分页都写在同一文件）+ 一个独立 Controller。
 
-![首页与四角色入口](docs/images/home.png)
+- 页面 Controller：`src/main/java/org/example/houserentalsystem/page/`，用 `@FXML` 字段声明控件，用 `handleXxx()` 处理 `onAction`，页面用到的 SQL 直接写在该 Controller 中。
+- 页面 FXML：`src/main/resources/org/example/houserentalsystem/view/`，通过 `fx:controller` 指定对应 Controller。
+- 页面切换：`Navigator`（层级、返回、页签）与 `PageRoutes`（角色菜单路由）；列表页状态（筛选、页码、选中行）由 `PageCache`/`CachedPage` 保留。
+- 公共工具：`Db`（连接）、`Tx`（事务边界）、`RowMappers`（只把 ResultSet 映射成模型，不含 SQL）、`WorkspaceShell`（公共顶栏/侧栏接线）、`ui/*`（表格与菜单样式、弹窗、图片、分页等界面辅助）。
+- 不设 Service / DAO / Repository 层；同类 SQL 允许在不同页面 Controller 中重复，便于单页学习。
 
-租客房源大厅：
+## 本机启动
 
-![租客房源大厅与多条件筛选](docs/images/property-hall.png)
+1. 确保 SQL Server 正在运行，HouseRentalDB 已部署。
+2. 将 `db.properties.example` 复制为 `db.properties`，填写本机数据库的地址、端口、账号和密码；已有本机配置可继续使用。
+3. 双击 `start.cmd`。
 
-截图采集于 2026-11-30，展示默认 WebView 模式；无照片房源使用空间示意图，不代表实际户型。
+启动脚本默认使用 `C:\Program Files\Eclipse Adoptium\jdk-25.0.4.7-hotspot`；其他安装路径请先设置 `JAVA_HOME`。脚本使用离线 Maven，本机已缓存依赖即可运行。首次在其他电脑搭建时，先设置 JDK 25 并联网执行 `mvnw.cmd compile` 下载依赖，再使用启动脚本。
 
-## 主要功能
-
-| 角色 | 功能 |
-| --- | --- |
-| 租客 | 多条件筛选房源、分页浏览、查看详情、提交租赁申请、查询申请及成交进度 |
-| 房东 | 查看名下房产、查看申请与租赁记录、同意或拒绝租赁申请 |
-| 中介 | 查看受托房产、录入房源、办理成交登记、查询经办历史 |
-| 管理员 | 管理房源，维护租客、房东、中介与租赁公司资料 |
-
-默认桌面版还提供租客与房东注册、头像与房源照片、本地数据持久化，以及黑白灰主题、窄窗口适配和键盘导航。两种模式的账号、数据存储与部分业务规则分别实现，具体区别见下文。
-
-典型演示流程：
-
-1. 以租客身份进入房源大厅，选择房源并提交起租日、退租日。
-2. 切换为对应房东，查看并通过申请。
-3. 切换为受托中介，填写成交月租并登记成交。
-4. 返回租客工作台，查看成交结果。
-
-## 快速开始
-
-### 环境要求
-
-| 组件 | 要求 / 说明 |
-| --- | --- |
-| JDK | **25**，项目的 `maven.compiler.release` 为 `25` |
-| JavaFX | **21**，由 Maven 下载，无需单独安装 SDK |
-| Maven | 自带 Maven Wrapper，版本 **3.8.5** |
-| 操作系统 | 已在 Windows 上验证；其他平台尚未验证 |
-| 图形环境 | 运行应用和 JavaFX 自检需要桌面图形环境 |
-
-首次运行需要联网下载 Maven 与项目依赖。依赖缓存完整后，可在命令中增加 `-o` 使用离线模式。
-
-### Windows / PowerShell
-
-在包含 `pom.xml` 的项目根目录打开终端，先确认 `JAVA_HOME` 指向本机安装的 JDK 25。例如：
+命令行启动（在项目根目录执行）：
 
 ```powershell
-# 按实际安装位置修改
-$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-25.0.4.7-hotspot'
-
-# 编译并启动默认桌面版
-.\mvnw.cmd -DskipTests compile
-.\mvnw.cmd javafx:run
+.\mvnw.cmd -o compile javafx:run
 ```
 
-### IntelliJ IDEA
+## 在新环境部署数据库
 
-1. 打开项目根目录，导入 `pom.xml` 并加载 Maven 依赖。
-2. 将项目 SDK 与 Maven Runner JRE 设置为 JDK 25。
-3. 运行 `org.example.houserentalsystem.Launcher`，或在 Maven 面板执行 `javafx:run`。
+在 SSMS 中按以下顺序执行：
 
-### 演示账号
+**01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 10**
 
-默认 WebView 模式的首页提供四个角色的一键入口，也可以使用下列账号登录：
+| 脚本 | 用途 |
+| --- | --- |
+| 01_create_tables.sql | 删除旧库、重建 HouseRentalDB 和 16 张表，并在建表时建立全部约束 |
+| 02_create_indexes.sql | 6 个普通索引 |
+| 03_create_views.sql | 3 个视图 |
+| 04_create_procedures.sql | 5 个业务存储过程 |
+| 05_create_triggers.sql | 2 个业务触发器 |
+| 06_create_users.sql | 填写自己的 `@app_password` 后创建应用连接账号及权限 |
+| 07_seed_data.sql | 模拟业务数据及 8 张房源封面 |
+| 08_add_room_photos.sql | 16 张配套房间图及房源关联 |
+| 09_add_demo_avatars.sql | 8 位演示人物头像 |
+| 10_backup_restore.sql | 最后备份，包含完整业务数据、照片和头像 |
 
-| 角色 | 登录名 | 默认 WebView 密码 | 原生 FXML 密码 |
-| --- | --- | --- | --- |
-| 租客 | `tenant` | `123` | `12345678` |
-| 房东 | `landlord` | `123` | `12345678` |
-| 中介 | `agent` | `123` | `12345678` |
-| 管理员 | `admin` | `123` | `12345678` |
+**01 会删除已有数据库。已有可用数据库进行日常演示时，直接启动程序，不要重新执行建库脚本。**
 
-登录时请选择对应角色。表中为初始演示口令；默认模式修改账号后会保存修改结果。
+图片内容已经嵌入 07、08、09 脚本，无需额外的原始图片文件。默认数据库地址为 `127.0.0.1:1433`，应用连接账号由 06 创建。仓库不提供数据库登录密码：执行 06 前设置自己的 `@app_password`，并将同一密码填入本机 `db.properties`。
 
-## 两种运行模式
+## 演示账号
 
-| 项目 | 默认 WebView 模式 | 原生 FXML 模式 |
+以下演示账号的密码均为 `12345678`：
+
+| 角色 | 账号 | 主要功能 |
 | --- | --- | --- |
-| 启动参数 | 无 | `--native-ui` |
-| 界面实现 | HTML / CSS / JavaScript + JavaFX WebView | FXML / CSS + Java 控制器 |
-| 数据实现 | JavaScript 演示数据，经 Java 桥接写入本地文件 | `DataStore` 接口 + `MemoryStore` |
-| 重启后数据 | 保留演示记录、头像和房源照片 | 重新初始化内存演示数据 |
-| 密码处理 | 演示账户直接保存在本地 JSON 中 | PBKDF2-SHA256，210000 次迭代 |
-| 图片 | 支持头像、房源照片和封面 | 以文字资料为主 |
-| xls 导出 | 尚未提供 | 管理员房源列表、中介成交登记 |
-| 数据库连接 | 未接入 | 未接入 |
+| 租客 | tenant_01 | 房源筛选、详情、提交申请、我的租房 |
+| 房东 | landlord_01 | 我的房产、申请审核 |
+| 中介 | agent_01 | 受托房产、登记成交、录入房源 |
+| 管理员 | admin | 房源管理、人员和公司维护、数据库备份 |
 
-启动原生 FXML 版：
+业务演示主线：租客提交申请 → 所属房东审核通过 → 受托中介登记成交。
 
-```powershell
-.\mvnw.cmd javafx:run '-Djavafx.args=--native-ui'
-```
+## 自检与过程代码
 
-原生版导出的是扩展名为 `.xls` 的 **Excel 2003 XML** 文件；Excel / WPS 的实际打开效果尚未验证。
+重构期间使用的数据库自检、页面自检和截图对比代码已从交付工程中删除，正常启动和业务功能不依赖它们。`docs/screenshots/` 只作为界面参考截图保留，可自行删除。
 
-两种模式尚未统一业务规则。例如，默认模式提交新申请时可能替换已有待审核申请，原生版允许同一租客并行申请。后续接库需统一这些规则；原生版的 PBKDF2 密码处理也不代表默认模式已经具备相同的账户安全实现。
+## 界面样式
 
-## 本地数据
+本工程不使用独立 CSS 文件。页面尺寸、间距、边框和表格列样式写在各自页面 FXML 内；每个登录后页面的公共顶栏/侧栏也直接写在页面 FXML 中，由 `WorkspaceShell` 在页面加载时接上身份、导航、页签和菜单动作，`UiStyle` 在原生皮肤创建后应用菜单样式并对齐表头。表头通过公共辅助方法保持左对齐，菜单仍使用原生 MenuBar。
 
-默认 WebView 模式在 Windows 上使用：
+## IDEA 内嵌 Scene Builder
 
-```text
-%LOCALAPPDATA%\HouseRentalSystem\
-├─ rental-demo.json    演示账户与业务记录
-├─ photos/            房源图片数据
-├─ session.lock       数据目录使用锁
-└─ ...                运行时界面资源
-```
-
-未设置 `LOCALAPPDATA` 时，使用用户主目录下的 `.house-rental-system`。
-
-可以指定独立数据目录，用于隔离不同演示或测试：
-
-```powershell
-.\mvnw.cmd javafx:run '-Djavafx.args=--data-dir=./demo-data'
-```
-
-同一数据目录不能同时被两个应用窗口使用。需要恢复初始演示数据时，关闭程序后备份并移走该数据目录，再重新启动。演示数据、照片及自定义的数据目录无需提交到 GitHub。
-
-## 工程结构
-
-```text
-HouseRentalSystem/
-├─ README.md
-├─ pom.xml
-├─ mvnw / mvnw.cmd
-├─ .mvn/wrapper/                         Maven Wrapper 配置
-├─ docs/images/                          README 界面截图
-└─ src/
-   ├─ main/
-   │  ├─ java/org/example/houserentalsystem/
-   │  │  ├─ Launcher.java                启动入口
-   │  │  ├─ HouseRentalApplication.java  模式选择与应用生命周期
-   │  │  ├─ PrototypeView.java           WebView 与 Java 桥接
-   │  │  ├─ PrototypeFiles.java          默认模式本地文件存储
-   │  │  ├─ SceneRouter.java             原生界面路由
-   │  │  ├─ AppContext.java              原生版用户与数据上下文
-   │  │  ├─ controller/                  原生页面控制器
-   │  │  ├─ model/                       业务实体与枚举
-   │  │  ├─ repo/                        DataStore / MemoryStore
-   │  │  └─ util/                        校验、密码、时间、分页、导出
-   │  └─ resources/org/example/houserentalsystem/
-   │     ├─ prototype/                   HTML、主题 CSS、WebView 兼容脚本
-   │     └─ view/                        原生 FXML 与样式
-   └─ test/java/org/example/houserentalsystem/
-      ├─ FxmlSmokeTest.java              JUnit 界面冒烟测试
-      └─ SmokeChecker.java               不依赖 JUnit 的 FXML 检查入口
-```
-
-默认模式的业务交互主要位于 `prototype.html`，通过 `PrototypeView`、`PrototypeFiles` 保存本地数据。原生模式按 **FXML → Controller → DataStore → MemoryStore** 分层；`JdbcStore` 尚未实现。
-
-## 验证方式
-
-在项目根目录执行：
-
-```powershell
-# 编译
-.\mvnw.cmd -DskipTests compile
-
-# 默认入口自检：加载首页后自动退出，成功输出 PROTOTYPE HOME OK
-.\mvnw.cmd javafx:run '-Djavafx.args=--self-test'
-
-# 原生入口自检：构造登录窗口后自动退出
-.\mvnw.cmd javafx:run '-Djavafx.args=--native-ui --self-test'
-
-# 原生 FXML 的 JUnit 冒烟测试
-.\mvnw.cmd test
-```
-
-`--self-test` 在默认 WebView 模式未指定 `--data-dir` 时使用临时目录，不覆盖日常演示数据。默认入口自检仅检查首页与兼容层加载，不代表完整业务回归。原生入口自检仅检查登录窗口；完整 FXML 加载检查使用 `FxmlSmokeTest` 或在 IDE 中运行测试目录下的 `SmokeChecker`，后者成功输出 `SMOKE OK`。
-
-2026-11-30 本机复核：JDK 25.0.4 下离线编译成功，默认入口自检输出 `PROTOTYPE HOME OK`。此前已验证四角色主流程及默认模式重启后的数据读回。本机离线缓存缺少 Surefire 的部分依赖，`mvn test` 尚未通过；本次未重新执行完整业务回归。
-
-## 后续计划
-
-- 统一 WebView、原生 FXML 与数据库的申请、审核和成交规则。
-- 完成 SQL Server 脚本调整与部署，实现 `JdbcStore` 及默认页面到 Java 数据接口的映射。
-- 完成四角色真实数据库联调、导出兼容性验证与测试记录。
-- 补充出租统计；备份恢复与操作日志尚未实现。
-
-数据库设计面向 `HouseRentalDB` 的 11 张表：`account`、`person`、`tenant`、`landlord`、`admin_user`、`company`、`agent`、`property`、`application`、`review`、`lease`。共享 SQL 脚本目前位于本工程目录之外，未包含在 `HouseRentalSystem/` 中，也未作为当前启动流程的一部分。
+每个 FXML 通过 `fx:controller` 指向 `page` 包下的独立 Controller。表格 FXML 使用兼容 JavaFX 17 的 CONSTRAINED_RESIZE_POLICY，使 IDEA 内嵌 Scene Builder 可以加载；实际运行时由 `UiStyle` 恢复 JavaFX 21 的 CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS，保留原有列宽行为。若修改后原有 Scene Builder 错误标签仍显示，请关闭该 FXML 标签再重新打开。

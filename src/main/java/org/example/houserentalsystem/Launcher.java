@@ -1,10 +1,6 @@
 package org.example.houserentalsystem;
-
-import javafx.application.Application;
-
-public class Launcher {
-
+public final class Launcher {
     public static void main(String[] args) {
-        Application.launch(HouseRentalApplication.class, args);
+        javafx.application.Application.launch(HouseRentalApplication.class, args);
     }
 }

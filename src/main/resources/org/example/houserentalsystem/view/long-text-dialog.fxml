@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<BorderPane fx:id="pageRoot" fx:controller="org.example.houserentalsystem.page.LongTextDialogController" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefWidth="880" prefHeight="640">
+    <padding><Insets top="8" right="12" bottom="8" left="12"/></padding><top><VBox spacing="8">
+            <Label style="-fx-font-weight: bold;" fx:id="heading" text="完整内容" minWidth="0" wrapText="true" maxWidth="Infinity"/><Separator/></VBox></top><center>
+        <VBox spacing="8" minWidth="0"><Label fx:id="fullTextLabel" text="" minWidth="0" wrapText="true" maxWidth="Infinity" prefHeight="230" minHeight="230" maxHeight="230"/>
+        </VBox></center><bottom><VBox spacing="8"><Label fx:id="messageLabel" text="" minWidth="0" wrapText="true" maxWidth="Infinity"/>
+            <HBox spacing="8" alignment="CENTER_LEFT"><Button fx:id="previousTextButton" onAction="#handlePreviousText" text="上一段"/>
+                <Label fx:id="textPageLabel" text="" minWidth="0" wrapText="true" maxWidth="Infinity"/><Button fx:id="nextTextButton" onAction="#handleNextText" text="下一段"/><Button fx:id="closeButton" cancelButton="true" onAction="#handleClose" text="关闭"/>
+            </HBox></VBox></bottom></BorderPane>

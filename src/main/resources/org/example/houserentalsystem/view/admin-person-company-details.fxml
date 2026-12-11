@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<GridPane fx:id="pageRoot" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefWidth="1040" prefHeight="700" fx:controller="org.example.houserentalsystem.page.EntryDetailController">
+    <columnConstraints>
+        <ColumnConstraints minWidth="151" prefWidth="151" maxWidth="151"/>
+        <ColumnConstraints minWidth="1" prefWidth="1" maxWidth="1"/>
+        <ColumnConstraints hgrow="ALWAYS" minWidth="0"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints minHeight="53" prefHeight="53" maxHeight="53"/>
+        <RowConstraints vgrow="ALWAYS" minHeight="0"/>
+    </rowConstraints>
+    <VBox spacing="0" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.columnSpan="3">
+        <HBox fx:id="topBar" spacing="6" alignment="CENTER_LEFT" minHeight="52" prefHeight="52" maxHeight="52">
+            <padding><Insets left="0" right="12"/></padding>
+            <HBox minWidth="151" prefWidth="151" maxWidth="151" alignment="CENTER">
+                <MenuBar fx:id="menuBar" style="-fx-font-size: 13px; -fx-padding: 3px; -fx-background-color: derive(-fx-base, -7%); -fx-background-radius: 6px; -fx-border-color: derive(-fx-base, -22%); -fx-border-width: 1px; -fx-border-radius: 6px;" minWidth="135" prefWidth="135" maxWidth="135" minHeight="36" prefHeight="36" maxHeight="36">
+                    <properties
+                        containerStyle="-fx-spacing: 2px; -fx-alignment: center; -fx-padding: 0;"
+                        buttonStyle="-fx-min-width: 41px; -fx-pref-width: 41px; -fx-max-width: 41px; -fx-min-height: 28px; -fx-pref-height: 28px; -fx-max-height: 28px; -fx-padding: 0; -fx-alignment: center; -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 3px;"
+                        activeStyle="-fx-background-color: derive(-fx-base, -19%);"
+                        focusStyle="-fx-border-color: -fx-focus-color; -fx-border-radius: 3px; -fx-border-insets: 1px;"
+                        labelStyle="-fx-padding: 0; -fx-alignment: center; -fx-text-fill: -fx-text-base-color;"
+                        arrowStyle="-fx-padding: 0; -fx-min-width: 0; -fx-pref-width: 0; -fx-max-width: 0;"
+                    /><menus>
+                    <Menu text="文件"><items><MenuItem fx:id="menuExport" text="导出当前列表"/><MenuItem fx:id="menuBackup" text="备份数据库"/><SeparatorMenuItem/><MenuItem fx:id="menuLogout" text="退出登录"/></items></Menu>
+                    <Menu text="业务"><items><MenuItem text="功能1"/><MenuItem text="功能2"/><MenuItem text="功能3"/></items></Menu>
+                    <Menu text="帮助"><items><MenuItem fx:id="menuAbout" text="关于本系统"/></items></Menu>
+                </menus></MenuBar>
+            </HBox>
+            <Button fx:id="navBack" text="‹" minWidth="20" prefWidth="20" accessibleText="返回上一级" style="-fx-background-color: transparent; -fx-font-size: 14px; -fx-padding: 0 2 0 2; -fx-text-fill: #333333;"/>
+            <HBox fx:id="navTabs" spacing="6" alignment="CENTER_LEFT" minWidth="0">
+                <HBox fx:id="tabSlot0" spacing="0" alignment="CENTER_LEFT" minWidth="0">
+                    <Button fx:id="tabTitleActive0" visible="false" managed="false" minWidth="0" maxWidth="260" style="-fx-background-color: #ffffff; -fx-background-radius: 8 8 0 0; -fx-border-color: #c9c9c9; -fx-border-width: 1 1 0 1; -fx-border-radius: 8 8 0 0; -fx-padding: 4 14 4 14; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1f1f1f;"/>
+                    <Button fx:id="tabTitle0" minWidth="0" maxWidth="260" style="-fx-background-color: #ececec; -fx-background-radius: 8 8 0 0; -fx-padding: 4 14 4 14; -fx-font-size: 15px; -fx-text-fill: #555555;"/>
+                </HBox>
+                <Label fx:id="tabSep1" text="›" visible="false" managed="false" style="-fx-text-fill: #9a9a9a; -fx-font-size: 15px;"/>
+                <HBox fx:id="tabSlot1" spacing="0" alignment="CENTER_LEFT" minWidth="0" visible="false" managed="false">
+                    <Button fx:id="tabTitleActive1" visible="false" managed="false" minWidth="0" maxWidth="260" style="-fx-background-color: #ffffff; -fx-background-radius: 8 8 0 0; -fx-border-color: #c9c9c9; -fx-border-width: 1 1 0 1; -fx-border-radius: 8 8 0 0; -fx-padding: 4 14 4 14; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1f1f1f;"/>
+                    <Button fx:id="tabTitle1" minWidth="0" maxWidth="260" style="-fx-background-color: #ececec; -fx-background-radius: 8 8 0 0; -fx-padding: 4 14 4 14; -fx-font-size: 15px; -fx-text-fill: #555555;"/>
+                </HBox>
+                <Label fx:id="tabSep2" text="›" visible="false" managed="false" style="-fx-text-fill: #9a9a9a; -fx-font-size: 15px;"/>
+                <HBox fx:id="tabSlot2" spacing="0" alignment="CENTER_LEFT" minWidth="0" visible="false" managed="false">
+                    <Button fx:id="tabTitleActive2" visible="false" managed="false" minWidth="0" maxWidth="260" style="-fx-background-color: #ffffff; -fx-background-radius: 8 8 0 0; -fx-border-color: #c9c9c9; -fx-border-width: 1 1 0 1; -fx-border-radius: 8 8 0 0; -fx-padding: 4 14 4 14; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1f1f1f;"/>
+                    <Button fx:id="tabTitle2" minWidth="0" maxWidth="260" style="-fx-background-color: #ececec; -fx-background-radius: 8 8 0 0; -fx-padding: 4 14 4 14; -fx-font-size: 15px; -fx-text-fill: #555555;"/>
+                </HBox>
+                <Label fx:id="tabSep3" text="›" visible="false" managed="false" style="-fx-text-fill: #9a9a9a; -fx-font-size: 15px;"/>
+                <HBox fx:id="tabSlot3" spacing="0" alignment="CENTER_LEFT" minWidth="0" visible="false" managed="false">
+                    <Button fx:id="tabTitleActive3" visible="false" managed="false" minWidth="0" maxWidth="260" style="-fx-background-color: #ffffff; -fx-background-radius: 8 8 0 0; -fx-border-color: #c9c9c9; -fx-border-width: 1 1 0 1; -fx-border-radius: 8 8 0 0; -fx-padding: 4 14 4 14; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1f1f1f;"/>
+                    <Button fx:id="tabTitle3" minWidth="0" maxWidth="260" style="-fx-background-color: #ececec; -fx-background-radius: 8 8 0 0; -fx-padding: 4 14 4 14; -fx-font-size: 15px; -fx-text-fill: #555555;"/>
+                </HBox>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="identity" text="" minWidth="0" wrapText="true" maxWidth="Infinity" style="-fx-font-size: 13px;"/>
+            <StackPane fx:id="identityAvatarFrame" style="-fx-padding: 1px; -fx-border-color: derive(-fx-base, -28%); -fx-border-width: 1px; -fx-border-radius: 3px; -fx-background-color: -fx-control-inner-background; -fx-background-radius: 3px;" minWidth="28" prefWidth="28" maxWidth="28" minHeight="28" prefHeight="28" maxHeight="28">
+                <ImageView fx:id="avatar" fitWidth="24" fitHeight="24" preserveRatio="true"/>
+            </StackPane>
+            <Button fx:id="logout" text="退出登录" style="-fx-font-size: 13px;"/>
+        </HBox>
+        <Region style="-fx-background-color: derive(-fx-base, -22%);" minHeight="1" prefHeight="1" maxHeight="1"/>
+    </VBox>
+    <Region fx:id="verticalDivider" style="-fx-background-color: derive(-fx-base, -22%);" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.rowSpan="2" minWidth="1" prefWidth="1" maxWidth="1" maxHeight="Infinity"/>
+    <VBox spacing="12" GridPane.columnIndex="0" GridPane.rowIndex="1">
+        <padding><Insets top="12" right="8" bottom="8" left="8"/></padding>
+        <ToggleButton fx:id="nav1" text="页面1" maxWidth="Infinity"/>
+        <ToggleButton fx:id="nav2" text="页面2" maxWidth="Infinity"/>
+        <ToggleButton fx:id="nav3" text="页面3" maxWidth="Infinity"/>
+    </VBox>
+    <BorderPane GridPane.columnIndex="2" GridPane.rowIndex="1" minWidth="0" minHeight="0">
+        <center><StackPane fx:id="content" minWidth="0" minHeight="0">
+        <BorderPane prefWidth="880" prefHeight="640" minWidth="0" minHeight="0">
+    <padding><Insets top="8" right="12" bottom="16" left="12"/></padding><top><VBox spacing="8"><Separator/></VBox></top><center>
+        <VBox spacing="8" minWidth="0"><GridPane fx:id="detailHero" hgap="12" minHeight="268" prefHeight="268" maxHeight="268"><columnConstraints>
+                    <ColumnConstraints minWidth="268" prefWidth="268" maxWidth="268"/><ColumnConstraints minWidth="0" hgrow="ALWAYS"/>
+                </columnConstraints><rowConstraints><RowConstraints minHeight="0" vgrow="ALWAYS"/></rowConstraints>
+                <StackPane fx:id="photoFrame" style="-fx-background-color: -fx-box-border, -fx-control-inner-background; -fx-background-insets: 0, 1;" minWidth="0" minHeight="0" maxWidth="Infinity" maxHeight="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <padding><Insets top="8" right="8" bottom="8" left="8"/></padding><StackPane fx:id="photoViewport" minWidth="0" minHeight="0" alignment="CENTER">
+                        <ImageView fx:id="avatarView" fitWidth="${photoViewport.width}" fitHeight="${photoViewport.height}" preserveRatio="true" smooth="true" accessibleText="账户头像"/>
+                        <Label fx:id="photoStatusLabel" text="暂无头像"/></StackPane></StackPane>
+                <TitledPane style="-fx-font-weight: bold;" fx:id="entryInfoPanel" text="账户与身份 / 公司资料" collapsible="false" minWidth="0" minHeight="0" maxHeight="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <content><VBox style="-fx-font-weight: normal;" spacing="8" minHeight="0" maxHeight="Infinity"><padding><Insets top="8" right="10" bottom="8" left="10"/></padding>
+                            <GridPane fx:id="entryInfoGrid" userData="2" style="-fx-font-size: 18px;" hgap="6" vgap="4" minWidth="0" minHeight="0" maxWidth="Infinity" maxHeight="Infinity" VBox.vgrow="ALWAYS">
+                                <columnConstraints><ColumnConstraints percentWidth="50.0" minWidth="0" hgrow="ALWAYS"/>
+                                    <ColumnConstraints percentWidth="50.0" minWidth="0" hgrow="ALWAYS"/></columnConstraints>
+                                <VBox fx:id="entryInfoGridCell0" minWidth="0" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER_LEFT" GridPane.vgrow="ALWAYS" visible="false" managed="false" style="-fx-border-color: -fx-box-border; -fx-border-radius: 3; -fx-background-radius: 3; -fx-background-color: -fx-control-inner-background;" GridPane.hgrow="ALWAYS" GridPane.fillHeight="true" GridPane.columnIndex="0" GridPane.rowIndex="0"><padding><Insets top="0" right="8" bottom="0" left="8"/></padding><HBox alignment="CENTER_LEFT" spacing="8"><Label fx:id="entryInfoGridKey0" text="字段" minWidth="96" prefWidth="96" maxWidth="96" wrapText="true" style="-fx-text-fill: -fx-text-base-color; -fx-font-size: 15px;"/><Separator orientation="VERTICAL"/><Label fx:id="entryInfoGridValue0" text="—" minWidth="0" minHeight="-Infinity" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS"/><Label fx:id="entryInfoGridExtra0" minWidth="0" wrapText="true"/></HBox></VBox>
+                                <VBox fx:id="entryInfoGridCell1" minWidth="0" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER_LEFT" GridPane.vgrow="ALWAYS" visible="false" managed="false" style="-fx-border-color: -fx-box-border; -fx-border-radius: 3; -fx-background-radius: 3; -fx-background-color: -fx-control-inner-background;" GridPane.hgrow="ALWAYS" GridPane.fillHeight="true" GridPane.columnIndex="1" GridPane.rowIndex="0"><padding><Insets top="0" right="8" bottom="0" left="8"/></padding><HBox alignment="CENTER_LEFT" spacing="8"><Label fx:id="entryInfoGridKey1" text="字段" minWidth="96" prefWidth="96" maxWidth="96" wrapText="true" style="-fx-text-fill: -fx-text-base-color; -fx-font-size: 15px;"/><Separator orientation="VERTICAL"/><Label fx:id="entryInfoGridValue1" text="—" minWidth="0" minHeight="-Infinity" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS"/><Label fx:id="entryInfoGridExtra1" minWidth="0" wrapText="true"/></HBox></VBox>
+                                <VBox fx:id="entryInfoGridCell2" minWidth="0" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER_LEFT" GridPane.vgrow="ALWAYS" visible="false" managed="false" style="-fx-border-color: -fx-box-border; -fx-border-radius: 3; -fx-background-radius: 3; -fx-background-color: -fx-control-inner-background;" GridPane.hgrow="ALWAYS" GridPane.fillHeight="true" GridPane.columnIndex="0" GridPane.rowIndex="1"><padding><Insets top="0" right="8" bottom="0" left="8"/></padding><HBox alignment="CENTER_LEFT" spacing="8"><Label fx:id="entryInfoGridKey2" text="字段" minWidth="96" prefWidth="96" maxWidth="96" wrapText="true" style="-fx-text-fill: -fx-text-base-color; -fx-font-size: 15px;"/><Separator orientation="VERTICAL"/><Label fx:id="entryInfoGridValue2" text="—" minWidth="0" minHeight="-Infinity" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS"/><Label fx:id="entryInfoGridExtra2" minWidth="0" wrapText="true"/></HBox></VBox>
+                                <VBox fx:id="entryInfoGridCell3" minWidth="0" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER_LEFT" GridPane.vgrow="ALWAYS" visible="false" managed="false" style="-fx-border-color: -fx-box-border; -fx-border-radius: 3; -fx-background-radius: 3; -fx-background-color: -fx-control-inner-background;" GridPane.hgrow="ALWAYS" GridPane.fillHeight="true" GridPane.columnIndex="1" GridPane.rowIndex="1"><padding><Insets top="0" right="8" bottom="0" left="8"/></padding><HBox alignment="CENTER_LEFT" spacing="8"><Label fx:id="entryInfoGridKey3" text="字段" minWidth="96" prefWidth="96" maxWidth="96" wrapText="true" style="-fx-text-fill: -fx-text-base-color; -fx-font-size: 15px;"/><Separator orientation="VERTICAL"/><Label fx:id="entryInfoGridValue3" text="—" minWidth="0" minHeight="-Infinity" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS"/><Label fx:id="entryInfoGridExtra3" minWidth="0" wrapText="true"/></HBox></VBox>
+                                <VBox fx:id="entryInfoGridCell4" minWidth="0" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER_LEFT" GridPane.vgrow="ALWAYS" visible="false" managed="false" style="-fx-border-color: -fx-box-border; -fx-border-radius: 3; -fx-background-radius: 3; -fx-background-color: -fx-control-inner-background;" GridPane.hgrow="ALWAYS" GridPane.fillHeight="true" GridPane.columnIndex="0" GridPane.rowIndex="2"><padding><Insets top="0" right="8" bottom="0" left="8"/></padding><HBox alignment="CENTER_LEFT" spacing="8"><Label fx:id="entryInfoGridKey4" text="字段" minWidth="96" prefWidth="96" maxWidth="96" wrapText="true" style="-fx-text-fill: -fx-text-base-color; -fx-font-size: 15px;"/><Separator orientation="VERTICAL"/><Label fx:id="entryInfoGridValue4" text="—" minWidth="0" minHeight="-Infinity" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS"/><Label fx:id="entryInfoGridExtra4" minWidth="0" wrapText="true"/></HBox></VBox>
+                                <VBox fx:id="entryInfoGridCell5" minWidth="0" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER_LEFT" GridPane.vgrow="ALWAYS" visible="false" managed="false" style="-fx-border-color: -fx-box-border; -fx-border-radius: 3; -fx-background-radius: 3; -fx-background-color: -fx-control-inner-background;" GridPane.hgrow="ALWAYS" GridPane.fillHeight="true" GridPane.columnIndex="1" GridPane.rowIndex="2"><padding><Insets top="0" right="8" bottom="0" left="8"/></padding><HBox alignment="CENTER_LEFT" spacing="8"><Label fx:id="entryInfoGridKey5" text="字段" minWidth="96" prefWidth="96" maxWidth="96" wrapText="true" style="-fx-text-fill: -fx-text-base-color; -fx-font-size: 15px;"/><Separator orientation="VERTICAL"/><Label fx:id="entryInfoGridValue5" text="—" minWidth="0" minHeight="-Infinity" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS"/><Label fx:id="entryInfoGridExtra5" minWidth="0" wrapText="true"/></HBox></VBox>
+                                <VBox fx:id="entryInfoGridCell6" minWidth="0" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER_LEFT" GridPane.vgrow="ALWAYS" visible="false" managed="false" style="-fx-border-color: -fx-box-border; -fx-border-radius: 3; -fx-background-radius: 3; -fx-background-color: -fx-control-inner-background;" GridPane.hgrow="ALWAYS" GridPane.fillHeight="true" GridPane.columnIndex="0" GridPane.rowIndex="3"><padding><Insets top="0" right="8" bottom="0" left="8"/></padding><HBox alignment="CENTER_LEFT" spacing="8"><Label fx:id="entryInfoGridKey6" text="字段" minWidth="96" prefWidth="96" maxWidth="96" wrapText="true" style="-fx-text-fill: -fx-text-base-color; -fx-font-size: 15px;"/><Separator orientation="VERTICAL"/><Label fx:id="entryInfoGridValue6" text="—" minWidth="0" minHeight="-Infinity" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS"/><Label fx:id="entryInfoGridExtra6" minWidth="0" wrapText="true"/></HBox></VBox>
+                                <VBox fx:id="entryInfoGridCell7" minWidth="0" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER_LEFT" GridPane.vgrow="ALWAYS" visible="false" managed="false" style="-fx-border-color: -fx-box-border; -fx-border-radius: 3; -fx-background-radius: 3; -fx-background-color: -fx-control-inner-background;" GridPane.hgrow="ALWAYS" GridPane.fillHeight="true" GridPane.columnIndex="1" GridPane.rowIndex="3"><padding><Insets top="0" right="8" bottom="0" left="8"/></padding><HBox alignment="CENTER_LEFT" spacing="8"><Label fx:id="entryInfoGridKey7" text="字段" minWidth="96" prefWidth="96" maxWidth="96" wrapText="true" style="-fx-text-fill: -fx-text-base-color; -fx-font-size: 15px;"/><Separator orientation="VERTICAL"/><Label fx:id="entryInfoGridValue7" text="—" minWidth="0" minHeight="-Infinity" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS"/><Label fx:id="entryInfoGridExtra7" minWidth="0" wrapText="true"/></HBox></VBox>
+                                <VBox fx:id="entryInfoGridCell8" minWidth="0" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER_LEFT" GridPane.vgrow="ALWAYS" visible="false" managed="false" style="-fx-border-color: -fx-box-border; -fx-border-radius: 3; -fx-background-radius: 3; -fx-background-color: -fx-control-inner-background;" GridPane.hgrow="ALWAYS" GridPane.fillHeight="true" GridPane.columnIndex="0" GridPane.rowIndex="4"><padding><Insets top="0" right="8" bottom="0" left="8"/></padding><HBox alignment="CENTER_LEFT" spacing="8"><Label fx:id="entryInfoGridKey8" text="字段" minWidth="96" prefWidth="96" maxWidth="96" wrapText="true" style="-fx-text-fill: -fx-text-base-color; -fx-font-size: 15px;"/><Separator orientation="VERTICAL"/><Label fx:id="entryInfoGridValue8" text="—" minWidth="0" minHeight="-Infinity" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS"/><Label fx:id="entryInfoGridExtra8" minWidth="0" wrapText="true"/></HBox></VBox>
+                            </GridPane></VBox>
+                    </content></TitledPane></GridPane></VBox></center><bottom><VBox fx:id="pageFooter" spacing="8"><padding><Insets top="16"/></padding>
+            <Label fx:id="messageLabel" text="" minWidth="0" wrapText="true" maxWidth="Infinity" visible="false" managed="false"/><HBox spacing="8" alignment="CENTER_LEFT">
+                <Button fx:id="editButton" onAction="#handleEdit" text="编辑资料" prefHeight="36" minHeight="36"/><Button fx:id="deleteButton" onAction="#handleDelete" text="删除" prefHeight="36" minHeight="36"/>
+                <Region HBox.hgrow="ALWAYS"/><Button fx:id="backButton" onAction="#handleBack" text="返回列表" prefHeight="36" minHeight="36"/></HBox></VBox></bottom></BorderPane>
+        </StackPane></center>
+        <bottom><Label fx:id="status" text="" visible="false" managed="false" minWidth="0" wrapText="true" maxWidth="Infinity"/></bottom>
+    </BorderPane>
+</GridPane>

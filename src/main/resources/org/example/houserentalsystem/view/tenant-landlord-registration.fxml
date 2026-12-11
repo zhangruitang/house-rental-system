@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<StackPane fx:id="pageRoot" fx:controller="org.example.houserentalsystem.page.RegistrationController" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefWidth="1040" prefHeight="700" alignment="CENTER">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <BorderPane fx:id="authPanel" prefWidth="568" maxWidth="568" maxHeight="-Infinity"><top><Separator/></top><bottom><Separator/></bottom><left><Separator orientation="VERTICAL"/></left><right><Separator orientation="VERTICAL"/></right><center>
+    <VBox fx:id="authContent" spacing="20" alignment="CENTER" prefWidth="520" maxWidth="520" maxHeight="-Infinity"><padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+        <Label style="-fx-font-weight: bold;" fx:id="heading" text="注册租客 / 房东" alignment="CENTER" textAlignment="CENTER" wrapText="true" maxWidth="Infinity"/>
+        <TabPane fx:id="registrationTabs" tabClosingPolicy="UNAVAILABLE" prefHeight="-1" minHeight="-Infinity" maxHeight="-Infinity"><tabs><Tab text="账户与个人资料"><VBox spacing="8">
+                        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding><GridPane fx:id="formGrid" hgap="12" vgap="8">
+                            <columnConstraints><ColumnConstraints minWidth="100" prefWidth="100" maxWidth="100"/><ColumnConstraints minWidth="0" hgrow="ALWAYS"/></columnConstraints>
+                            <Label text="账户角色" minWidth="0" wrapText="true" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <ComboBox fx:id="roleCombo" minWidth="0" maxWidth="Infinity" prefHeight="32" minHeight="32" GridPane.columnIndex="1" GridPane.rowIndex="0" editable="false" visibleRowCount="8" accessibleText="账户角色"/>
+                            <Label text="登录名" minWidth="0" wrapText="true" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="loginNameField" minWidth="0" maxWidth="Infinity" prefHeight="32" minHeight="32" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            <Label text="密码" minWidth="0" wrapText="true" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <PasswordField fx:id="passwordField" promptText="租客至少 3 位，房东至少 8 位" minWidth="0" maxWidth="Infinity" prefHeight="32" minHeight="32" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                            <Label text="确认密码" minWidth="0" wrapText="true" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            <PasswordField fx:id="confirmPasswordField" promptText="再次输入密码" minWidth="0" maxWidth="Infinity" prefHeight="32" minHeight="32" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                            <Label text="姓名" minWidth="0" wrapText="true" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                            <TextField fx:id="fullNameField" minWidth="0" maxWidth="Infinity" prefHeight="32" minHeight="32" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                            <Label text="身份证号" minWidth="0" wrapText="true" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                            <TextField fx:id="idNoField" minWidth="0" maxWidth="Infinity" prefHeight="32" minHeight="32" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                            <Label text="性别" minWidth="0" wrapText="true" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                            <ComboBox fx:id="sexCombo" minWidth="0" maxWidth="Infinity" prefHeight="32" minHeight="32" GridPane.columnIndex="1" GridPane.rowIndex="6" editable="false" visibleRowCount="8" accessibleText="性别"/>
+                            <Label text="联系电话" minWidth="0" wrapText="true" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                            <TextField fx:id="phoneField" minWidth="0" maxWidth="Infinity" prefHeight="32" minHeight="32" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+                        </GridPane></VBox></Tab><Tab text="头像管理"><VBox spacing="12" alignment="CENTER">
+                        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                        <ImageView fx:id="avatarView" fitWidth="180" fitHeight="180" preserveRatio="true"/><Label fx:id="photoStatusLabel" text="未选择头像"/>
+                        <HBox spacing="12" alignment="CENTER"><Button fx:id="chooseAvatarButton" onAction="#handleChooseAvatar" text="选择头像"/><Button fx:id="removeAvatarButton" onAction="#handleRemoveAvatar" text="移除头像"/></HBox></VBox></Tab>
+            </tabs></TabPane><Label fx:id="messageLabel" text="" minWidth="0" maxWidth="Infinity" wrapText="true" visible="false" managed="false"/><GridPane hgap="12">
+            <columnConstraints><ColumnConstraints percentWidth="33.33333333" minWidth="0"/><ColumnConstraints percentWidth="33.33333333" minWidth="0"/><ColumnConstraints percentWidth="33.33333333" minWidth="0"/></columnConstraints>
+            <Button fx:id="backButton" cancelButton="true" onAction="#handleBack" text="返回" minWidth="0" maxWidth="Infinity" prefHeight="36" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <Button fx:id="resetButton" onAction="#handleReset" text="重置" minWidth="0" maxWidth="Infinity" prefHeight="36" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Button style="-fx-font-weight: bold;" fx:id="saveButton" defaultButton="true" onAction="#handleSave" text="完成注册" minWidth="0" maxWidth="Infinity" prefHeight="36" GridPane.columnIndex="2" GridPane.rowIndex="0"/></GridPane></VBox>
+</center></BorderPane>
+</StackPane>

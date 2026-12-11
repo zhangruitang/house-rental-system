@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<StackPane fx:id="pageRoot" fx:controller="org.example.houserentalsystem.page.HomeController" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefWidth="1040" prefHeight="700" alignment="CENTER">
+    <padding><Insets top="32" right="32" bottom="32" left="32"/></padding>
+    <BorderPane fx:id="authPanel" prefWidth="480" maxWidth="480" maxHeight="-Infinity">
+        <top><Separator/></top>
+        <bottom><Separator/></bottom>
+        <left><Separator orientation="VERTICAL"/></left>
+        <right><Separator orientation="VERTICAL"/></right>
+        <center>
+            <VBox alignment="CENTER" minWidth="0">
+                <padding><Insets top="36" right="36" bottom="36" left="36"/></padding>
+                <Label fx:id="heading" text="房屋租赁系统" alignment="CENTER" textAlignment="CENTER" wrapText="true" maxWidth="Infinity">
+                    <font><Font name="System Bold" size="28"/></font>
+                </Label>
+                <Label text="房源查询与租赁业务办理" alignment="CENTER" textAlignment="CENTER" wrapText="true" maxWidth="Infinity">
+                    <font><Font size="14"/></font>
+                    <VBox.margin><Insets top="12"/></VBox.margin>
+                </Label>
+                <Separator><VBox.margin><Insets top="28" bottom="28"/></VBox.margin></Separator>
+                <VBox spacing="12" minWidth="0" maxWidth="Infinity">
+                    <Button fx:id="loginButton" onAction="#handleLogin" text="登录" accessibleText="前往账号登录" defaultButton="true" minWidth="0" maxWidth="Infinity" minHeight="48" prefHeight="48">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Button>
+                    <Button fx:id="registerButton" onAction="#handleRegister" text="注册新账号" accessibleText="前往租客或房东注册" minWidth="0" maxWidth="Infinity" minHeight="48" prefHeight="48">
+                        <font><Font size="16"/></font>
+                    </Button>
+                </VBox>
+                <Label fx:id="messageLabel" text="" minWidth="0" maxWidth="Infinity" wrapText="true" visible="false" managed="false"/>
+            </VBox>
+        </center>
+    </BorderPane>
+</StackPane>
