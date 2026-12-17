@@ -1,4 +1,6 @@
-# 房屋租赁系统
+# 房屋租赁系统 · house-rental-system
+
+仓库地址：[zhangruitang/house-rental-system](https://github.com/zhangruitang/house-rental-system)
 
 数据库课程设计，使用 JavaFX 21、JDK 25 和 SQL Server 2019。程序启动时连接 HouseRentalDB，业务数据、房屋照片和人员头像均保存在数据库中。
 
